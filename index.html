@@ -1,0 +1,1037 @@
+<html><head><script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+tailwind.config = {
+darkMode: 'class',
+theme: {
+extend: {
+fontFamily: {
+sans: ['Inter', 'sans-serif'],
+mono: ['JetBrains Mono', 'monospace'],
+},
+colors: {
+background: '#0f172a', // Slate 900
+surface: '#1e293b', // Slate 800
+card: '#111827', // Gray 900 / Darker Navy
+accent: {
+400: '#38bdf8', // Sky 400
+500: '#0ea5e9', // Sky 500 - Main Blue
+600: '#0284c7', // Sky 600
+900: '#0c4a6e',
+}
+},
+animation: {
+'fade-in': 'fadeIn 0.8s ease-out forwards',
+'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+},
+keyframes: {
+fadeIn: {
+'0%': { opacity: '0', transform: 'translateY(10px)' },
+'100%': { opacity: '1', transform: 'translateY(0)' },
+}
+}
+}
+}
+}
+</script>
+<style>
+body {
+background-color: #0f172a;
+color: #ffffff;
+overflow-x: hidden;
+-webkit-font-smoothing: antialiased;
+}
+::selection {
+background: rgba(14, 165, 233, 0.3);
+color: #fff;
+}
+.glass-panel {
+background: #111827;
+border: 1px solid rgba(255, 255, 255, 0.05);
+box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+.glass-nav {
+background: rgba(15, 23, 42, 0.9);
+backdrop-filter: blur(12px);
+border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+/* Custom Scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+display: none;
+}
+.no-scrollbar {
+-ms-overflow-style: none;
+scrollbar-width: none;
+}
+/* Calendar Styles */
+.calendar-day-btn:hover {
+background-color: rgba(14, 165, 233, 0.1);
+color: #38bdf8;
+border-color: #0ea5e9;
+}
+.calendar-day-btn.selected {
+background-color: #0ea5e9;
+color: white;
+border-color: #0ea5e9;
+}
+.time-slot-btn:hover {
+border-color: #38bdf8;
+color: #38bdf8;
+}
+.time-slot-btn.selected {
+background-color: white;
+color: #0f172a;
+border-color: white;
+}
+</style><link id="all-fonts-link-font-geist" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-geist">.font-geist { font-family: 'Geist', sans-serif !important; }</style><link id="all-fonts-link-font-roboto" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-roboto">.font-roboto { font-family: 'Roboto', sans-serif !important; }</style><link id="all-fonts-link-font-montserrat" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-montserrat">.font-montserrat { font-family: 'Montserrat', sans-serif !important; }</style><link id="all-fonts-link-font-poppins" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-poppins">.font-poppins { font-family: 'Poppins', sans-serif !important; }</style><link id="all-fonts-link-font-playfair" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&amp;display=swap"><style id="all-fonts-style-font-playfair">.font-playfair { font-family: 'Playfair Display', serif !important; }</style><link id="all-fonts-link-font-instrument-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:wght@400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-instrument-serif">.font-instrument-serif { font-family: 'Instrument Serif', serif !important; }</style><link id="all-fonts-link-font-merriweather" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&amp;display=swap"><style id="all-fonts-style-font-merriweather">.font-merriweather { font-family: 'Merriweather', serif !important; }</style><link id="all-fonts-link-font-bricolage" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-bricolage">.font-bricolage { font-family: 'Bricolage Grotesque', sans-serif !important; }</style><link id="all-fonts-link-font-jakarta" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-jakarta">.font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif !important; }</style><link id="all-fonts-link-font-manrope" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-manrope">.font-manrope { font-family: 'Manrope', sans-serif !important; }</style><link id="all-fonts-link-font-space-grotesk" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-space-grotesk">.font-space-grotesk { font-family: 'Space Grotesk', sans-serif !important; }</style><link id="all-fonts-link-font-work-sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-work-sans">.font-work-sans { font-family: 'Work Sans', sans-serif !important; }</style><link id="all-fonts-link-font-pt-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&amp;display=swap"><style id="all-fonts-style-font-pt-serif">.font-pt-serif { font-family: 'PT Serif', serif !important; }</style><link id="all-fonts-link-font-geist-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-geist-mono">.font-geist-mono { font-family: 'Geist Mono', monospace !important; }</style><link id="all-fonts-link-font-space-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap"><style id="all-fonts-style-font-space-mono">.font-space-mono { font-family: 'Space Mono', monospace !important; }</style><link id="all-fonts-link-font-quicksand" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-quicksand">.font-quicksand { font-family: 'Quicksand', sans-serif !important; }</style><link id="all-fonts-link-font-nunito" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-nunito">.font-nunito { font-family: 'Nunito', sans-serif !important; }</style></head>
+<body class="antialiased text-white bg-[#0f172a] relative">
+    
+    <!-- Ambient Background -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute top-[-10%] left-[20%] w-[500px] h-[500px] rounded-full blur-[120px] bg-sky-900/10"></div>
+        <div class="absolute bottom-[-10%] right-[20%] w-[500px] h-[500px] rounded-full blur-[120px] bg-sky-900/10"></div>
+        <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.02]"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-nav">
+      <div class="flex h-20 max-w-7xl mx-auto px-6 items-center justify-between">
+        <!-- Logo -->
+        <div class="flex items-center group cursor-pointer select-none">
+          <span class="text-accent-500 text-2xl font-bold italic tracking-tighter">supreme</span>
+          <span class="text-2xl font-light italic text-white tracking-tighter">visuals</span>
+        </div>
+
+        <div class="hidden md:flex items-center gap-10">
+            <div class="flex flex-col items-center group">
+                 <a href="#work" class="transition-colors uppercase hover:text-white text-xs font-semibold text-slate-300 tracking-wide">Our Work</a>
+            </div>
+            <div class="flex flex-col items-center group">
+                 <a href="#system" class="transition-colors uppercase hover:text-white text-xs font-semibold text-slate-300 tracking-wide">The System</a>
+            </div>
+            <div class="flex flex-col items-center group">
+                 <a href="#pricing" class="text-xs font-semibold transition-colors uppercase tracking-wide text-slate-300 hover:text-white">retainers</a>
+            </div>
+            <div class="flex flex-col items-center group">
+                 <a href="#quote-builder" class="text-xs font-semibold transition-colors uppercase tracking-wide text-slate-300 hover:text-white">Quote Builder</a>
+            </div>
+            <div class="flex flex-col items-center group">
+                <a href="#faq" class="text-xs font-semibold transition-colors uppercase tracking-wide text-slate-300 hover:text-white">Faq</a>
+            </div>
+        </div>
+
+        <button onclick="openCalendarModal('consultation')" class="hidden md:block text-[11px] hover:shadow-[0_0_20px_rgba(14,165,233,0.4)] transition-all uppercase hover:bg-accent-400 font-bold text-white tracking-wide rounded pt-2.5 pr-6 pb-2.5 pl-6 bg-accent-500">
+            Get Started
+        </button>
+      </div>
+    </nav>
+
+    <main class="z-10 pt-36 pb-24 relative">
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="max-w-5xl mx-auto px-6 text-center mb-24 relative z-10">
+        <div class="inline-flex items-center gap-2 border rounded-full pl-2 pr-3 py-1 mb-8 reveal-up backdrop-blur-md border-white/10 bg-white/5">
+            <span class="flex h-2 w-2 relative">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-sky-500"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-sky-600"></span>
+            </span>
+            <span class="text-[10px] uppercase tracking-widest font-bold text-zinc-300">Accepting Q1 Clients</span>
+        </div>
+
+        <h1 class="text-5xl md:text-7xl font-bold tracking-tighter mb-8 leading-[1.05] reveal-up delay-100 text-white">
+            B2B Video Retainers:<br>
+            <span class="text-zinc-500">Accelerate Revenue by 49%</span>
+        </h1>
+
+        <p class="text-lg leading-relaxed mb-10 max-w-3xl mx-auto reveal-up delay-200 text-zinc-400">
+            We craft custom, high-engagement video and corporate content that moves prospects efficiently through the
+            sales
+            funnel. Stop managing freelancers.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal-up delay-300">
+            <a href="#work" class="bg-accent-500 px-8 py-4 rounded text-sm font-bold uppercase tracking-wide transition-all shadow-[0_0_30px_rgba(14,165,233,0.25)] hover:shadow-[0_0_50px_rgba(14,165,233,0.4)] flex items-center gap-2 hover:bg-accent-400 text-white">
+                View Our Work
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right w-4 h-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </a>
+
+            <div class="flex items-center gap-2 text-[10px] uppercase tracking-widest font-mono text-slate-500">
+                <span class="w-1.5 h-1.5 rounded-full bg-accent-500 animate-pulse-slow"></span>
+                <span>Available for new projects</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= TRUST BAR ================= -->
+    <section class="border-y bg-white/[0.01] py-12 mb-32 overflow-hidden border-white/5 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col items-center">
+            <p class="text-[10px] uppercase tracking-widest font-mono mb-8 text-zinc-600">Trusted By Leading Boston
+                FinServ
+                &amp; Tech Brands</p>
+            <div class="flex flex-wrap items-center gap-12 md:gap-24 justify-center opacity-40 grayscale hover:grayscale-0 transition-all duration-700">
+                <div class="flex items-center gap-2 font-bold text-xl tracking-tight text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="triangle" class="lucide lucide-triangle w-6 h-6 fill-white"><path d="M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path></svg> ACME Corp</div>
+                <div class="flex items-center gap-2 font-bold text-xl tracking-tight text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="hexagon" class="lucide lucide-hexagon w-6 h-6 fill-white"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg> NEXUS Fin</div>
+                <div class="flex items-center gap-2 font-bold text-xl tracking-tight text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="layers" class="lucide lucide-layers w-6 h-6 fill-white"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg> STACK.io</div>
+                <div class="flex items-center gap-2 font-bold text-xl tracking-tight text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="aperture" class="lucide lucide-aperture w-6 h-6 fill-white"><circle cx="12" cy="12" r="10"></circle><path d="m14.31 8 5.74 9.94"></path><path d="M9.69 8h11.48"></path><path d="m7.38 12 5.74-9.94"></path><path d="M9.69 16 3.95 6.06"></path><path d="M14.31 16H2.83"></path><path d="m16.62 12-5.74 9.94"></path></svg> VANTAGE</div>
+            </div>
+        </div>
+        </section>
+
+    <!-- ================= PORTFOLIO / CASE STUDIES (CAROUSEL) ================= -->
+    <section class="z-10 max-w-[1400px] mr-auto mb-32 ml-auto pr-6 pl-6 relative" id="work">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6 max-w-7xl mx-auto">
+            <div class="max-w-2xl">
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="w-2 h-2 rounded-sm bg-sky-600"></span>
+                    <span class="text-sky-400 uppercase text-xs tracking-widest font-mono">Case Studies</span>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-white">Our Work Generates Real Results.<br><span class="text-zinc-500">See the ROI We've Delivered.</span></h2>
+                <p class="leading-relaxed text-sm md:text-base max-w-xl text-zinc-400">
+                    Click any project below to watch the case study video.
+                </p>
+            </div>
+
+            <!-- Carousel Controls -->
+            <div class="flex gap-2">
+                 <button onclick="scrollCarousel(-1)" class="w-10 h-10 rounded-full border border-white/10 bg-zinc-900/50 flex items-center justify-center hover:bg-sky-600 hover:border-sky-500 transition-all text-white group">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" class="lucide lucide-arrow-left w-4 h-4 group-hover:-translate-x-0.5 transition-transform"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+                 </button>
+                 <button onclick="scrollCarousel(1)" class="w-10 h-10 rounded-full border border-white/10 bg-zinc-900/50 flex items-center justify-center hover:bg-sky-600 hover:border-sky-500 transition-all text-white group">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right w-4 h-4 group-hover:translate-x-0.5 transition-transform"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                 </button>
+            </div>
+        </div>
+
+        <!-- Carousel Container -->
+        <div id="case-carousel" class="flex overflow-x-auto gap-6 pb-8 snap-x snap-mandatory no-scrollbar scroll-smooth">
+            
+            <!-- 1. FinTech Platform -->
+            <div class="min-w-[85vw] md:min-w-[420px] snap-center group relative rounded-xl overflow-hidden border transition-all duration-300 border-white/10 bg-zinc-900/30 hover:border-sky-900/50 cursor-pointer" onclick="openVideoModal('LXb3EKWsInQ')">
+                <div class="h-56 relative overflow-hidden bg-zinc-800">
+                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&amp;w=2664&amp;auto=format&amp;fit=crop" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700 mix-blend-overlay">
+                    <div class="flex group-hover:opacity-100 transition-opacity duration-300 opacity-0 absolute top-0 right-0 bottom-0 left-0 items-center justify-center">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/20 w-16 h-16 rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="play" class="lucide lucide-play w-6 h-6 fill-white text-white translate-x-0.5"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <span class="text-[10px] uppercase font-bold tracking-wider mb-2 block text-sky-500">FinTech • Boston</span>
+                    <h3 class="text-lg font-bold mb-2 leading-tight text-white">Platform Onboarding Series</h3>
+                    <p class="text-xs text-zinc-400 mb-4 line-clamp-2">Reduced support tickets by 40% using short-form instructional videos.</p>
+                    <div class="pt-4 border-t border-white/5 flex justify-between items-center">
+                        <span class="text-xs font-bold text-white">81% Completion Rate</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. E-Commerce -->
+            <div class="min-w-[85vw] md:min-w-[420px] snap-center group relative rounded-xl overflow-hidden border transition-all duration-300 border-white/10 bg-zinc-900/30 hover:border-sky-900/50 cursor-pointer" onclick="openVideoModal('M7lc1UVf-VE')">
+                <div class="h-56 relative overflow-hidden bg-zinc-800">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&amp;w=2426&amp;auto=format&amp;fit=crop" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700 mix-blend-overlay">
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/20 w-16 h-16 rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="play" class="lucide lucide-play w-6 h-6 fill-white text-white translate-x-0.5"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <span class="text-[10px] uppercase font-bold tracking-wider mb-2 block text-sky-500">E-Commerce • Launch</span>
+                    <h3 class="text-lg font-bold mb-2 leading-tight text-white">Q4 Product Showcase</h3>
+                    <p class="text-xs text-zinc-400 mb-4 line-clamp-2">High-velocity motion ads designed for Instagram and TikTok feeds.</p>
+                    <div class="pt-4 border-t border-white/5 flex justify-between items-center">
+                         <span class="text-xs font-bold text-white">4.5x ROAS</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. SaaS -->
+            <div class="min-w-[85vw] md:min-w-[420px] snap-center group relative rounded-xl overflow-hidden border transition-all duration-300 border-white/10 bg-zinc-900/30 hover:border-sky-900/50 cursor-pointer" onclick="openVideoModal('ysz5S6PUM-U')">
+                <div class="h-56 relative overflow-hidden bg-zinc-800">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&amp;w=2670&amp;auto=format&amp;fit=crop" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700 mix-blend-overlay">
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/20 w-16 h-16 rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="play" class="lucide lucide-play w-6 h-6 fill-white text-white translate-x-0.5"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <span class="text-[10px] uppercase font-bold tracking-wider mb-2 block text-sky-500">SaaS • Data</span>
+                    <h3 class="text-lg font-bold mb-2 leading-tight text-white">Data Visualization Demo</h3>
+                    <p class="text-xs text-zinc-400 mb-4 line-clamp-2">Making complex data analytics look sexy and approachable for C-Suite buyers.</p>
+                    <div class="pt-4 border-t border-white/5 flex justify-between items-center">
+                         <span class="text-xs font-bold text-white">30% Demo Booking Increase</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Executive Branding -->
+            <div class="min-w-[85vw] md:min-w-[420px] snap-center group relative rounded-xl overflow-hidden border transition-all duration-300 border-white/10 bg-zinc-900/30 hover:border-sky-900/50 cursor-pointer" onclick="openVideoModal('tgbNymZ7vqY')">
+                <div class="h-56 relative overflow-hidden bg-zinc-800">
+                    <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&amp;w=2671&amp;auto=format&amp;fit=crop" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700 mix-blend-overlay">
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/20 w-16 h-16 rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="play" class="lucide lucide-play w-6 h-6 fill-white text-white translate-x-0.5"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <span class="text-[10px] uppercase font-bold tracking-wider mb-2 block text-sky-500">Corporate • Leadership</span>
+                    <h3 class="text-lg font-bold mb-2 leading-tight text-white">CEO Thought Leadership</h3>
+                    <p class="text-xs text-zinc-400 mb-4 line-clamp-2">LinkedIn-first video series establishing authority in the AI space.</p>
+                    <div class="pt-4 border-t border-white/5 flex justify-between items-center">
+                         <span class="text-xs font-bold text-white">120k+ Organic Views</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Manufacturing -->
+            <div class="min-w-[85vw] md:min-w-[420px] snap-center group relative rounded-xl overflow-hidden border transition-all duration-300 border-white/10 bg-zinc-900/30 hover:border-sky-900/50 cursor-pointer" onclick="openVideoModal('ScMzIvxBSi4')">
+                <div class="h-56 relative overflow-hidden bg-zinc-800">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&amp;w=2670&amp;auto=format&amp;fit=crop" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700 mix-blend-overlay">
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/20 w-16 h-16 rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="play" class="lucide lucide-play w-6 h-6 fill-white text-white translate-x-0.5"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <span class="text-[10px] uppercase font-bold tracking-wider mb-2 block text-sky-500">Manufacturing • Tech</span>
+                    <h3 class="text-lg font-bold mb-2 leading-tight text-white">Automated Assembly Process</h3>
+                    <p class="text-xs text-zinc-400 mb-4 line-clamp-2">Highlighting precision engineering capabilities for B2B partners.</p>
+                    <div class="pt-4 border-t border-white/5 flex justify-between items-center">
+                         <span class="text-xs font-bold text-white">Signed 2 Major Contracts</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Real Estate -->
+            <div class="min-w-[85vw] md:min-w-[420px] snap-center group relative rounded-xl overflow-hidden border transition-all duration-300 border-white/10 bg-zinc-900/30 hover:border-sky-900/50 cursor-pointer" onclick="openVideoModal('DqjA7rTjXw4')">
+                <div class="h-56 relative overflow-hidden bg-zinc-800">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&amp;w=2670&amp;auto=format&amp;fit=crop" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700 mix-blend-overlay">
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/20 w-16 h-16 rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="play" class="lucide lucide-play w-6 h-6 fill-white text-white translate-x-0.5"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <span class="text-[10px] uppercase font-bold tracking-wider mb-2 block text-sky-500">Commercial RE</span>
+                    <h3 class="text-lg font-bold mb-2 leading-tight text-white">HQ Walkthrough Experience</h3>
+                    <p class="text-xs text-zinc-400 mb-4 line-clamp-2">Immersive FPV drone tour of a Class-A office space in Seaport.</p>
+                    <div class="pt-4 border-t border-white/5 flex justify-between items-center">
+                         <span class="text-xs font-bold text-white">Leased in 3 Weeks</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. MedTech -->
+            <div class="min-w-[85vw] md:min-w-[420px] snap-center group relative rounded-xl overflow-hidden border transition-all duration-300 border-white/10 bg-zinc-900/30 hover:border-sky-900/50 cursor-pointer" onclick="openVideoModal('LXb3EKWsInQ')">
+                <div class="h-56 relative overflow-hidden bg-zinc-800">
+                    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&amp;w=2680&amp;auto=format&amp;fit=crop" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700 mix-blend-overlay">
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/20 w-16 h-16 rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="play" class="lucide lucide-play w-6 h-6 fill-white text-white translate-x-0.5"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <span class="text-[10px] uppercase font-bold tracking-wider mb-2 block text-sky-500">MedTech • Device</span>
+                    <h3 class="text-lg font-bold mb-2 leading-tight text-white">Surgical Robot Reveal</h3>
+                    <p class="text-xs text-zinc-400 mb-4 line-clamp-2">3D motion graphics combined with live action for a breakthrough device.</p>
+                    <div class="pt-4 border-t border-white/5 flex justify-between items-center">
+                         <span class="text-xs font-bold text-white">Trade Show Centerpiece</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Video Modal Component -->
+        <div id="video-modal" class="fixed inset-0 z-[100] hidden items-center justify-center" aria-modal="true" role="dialog">
+            <!-- Backdrop -->
+            <div class="absolute inset-0 bg-black/90 backdrop-blur-md transition-opacity duration-300 opacity-0" id="video-backdrop" onclick="closeVideoModal()"></div>
+            
+            <!-- Modal Content -->
+            <div class="relative w-full max-w-5xl mx-4 aspect-video bg-zinc-900 rounded-2xl overflow-hidden shadow-2xl border border-white/10 scale-95 opacity-0 transition-all duration-300" id="video-content">
+                <button onclick="closeVideoModal()" class="absolute top-4 right-4 z-50 p-2 rounded-full bg-black/50 hover:bg-white/10 text-white/70 hover:text-white transition-all backdrop-blur-sm border border-white/5 group">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 group-hover:rotate-90 transition-transform"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+                </button>
+                <iframe id="video-frame" class="w-full h-full" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+            </div>
+        </div>
+
+        <!-- Modal Script -->
+        <script>
+            function openVideoModal(videoId) {
+                const modal = document.getElementById('video-modal');
+                const backdrop = document.getElementById('video-backdrop');
+                const content = document.getElementById('video-content');
+                const frame = document.getElementById('video-frame');
+                
+                if (!modal || !frame) return;
+                
+                frame.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                
+                // Small delay to trigger transitions
+                setTimeout(() => {
+                    backdrop.classList.remove('opacity-0');
+                    content.classList.remove('scale-95', 'opacity-0');
+                    content.classList.add('scale-100', 'opacity-100');
+                }, 10);
+            }
+
+            function closeVideoModal() {
+                const modal = document.getElementById('video-modal');
+                const backdrop = document.getElementById('video-backdrop');
+                const content = document.getElementById('video-content');
+                const frame = document.getElementById('video-frame');
+                
+                if (!modal) return;
+                
+                backdrop.classList.add('opacity-0');
+                content.classList.remove('scale-100', 'opacity-100');
+                content.classList.add('scale-95', 'opacity-0');
+                
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                    if (frame) frame.src = '';
+                }, 300);
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeVideoModal();
+            });
+        </script>
+    </section>
+
+    <!-- ================= THE 4-STEP SYSTEM ================= -->
+    <section id="system" class="max-w-7xl mx-auto px-6 mb-32 relative z-10">
+        <div class="border-white/5 border-t pt-24">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
+                <div class="max-w-2xl">
+                    <span class="font-mono text-[10px] uppercase tracking-widest border px-2 py-1 rounded text-sky-500 border-sky-900/30 bg-sky-900/10">Our Methodology</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mt-6 tracking-tight text-white">Flawless Fulfillment: The
+                        4-Step
+                        System That Guarantees Predictability</h2>
+                </div>
+                <p class="text-sm max-w-xs mb-1 text-zinc-400">
+                    Technical mastery is the entry fee. Our systematic process is why we secure long-term retainers.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <!-- Step 1 -->
+                <div class="glass-panel p-6 rounded-lg relative z-10 group transition-all duration-300 border-l-2 border-l-transparent hover:bg-zinc-900/50 hover:border-l-sky-500">
+                    <div class="text-4xl font-mono font-bold group-hover:text-zinc-700 mb-4 transition-colors text-zinc-800">
+                        01
+                    </div>
+                    <h3 class="text-lg font-bold mb-3 text-white">Strategic Onboarding &amp; Audit</h3>
+                    <p class="text-xs leading-relaxed mb-4 text-zinc-400">
+                        Before we shoot a single frame, we audit your existing assets to identify gaps. We align
+                        creative concepts
+                        with your business KPIs.
+                    </p>
+                    <div class="w-full h-px bg-white/5"></div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="glass-panel p-6 rounded-lg relative z-10 group transition-all duration-300 border-l-2 border-l-transparent hover:bg-zinc-900/50 hover:border-l-sky-500">
+                    <div class="group-hover:text-zinc-700 transition-colors text-4xl font-bold text-zinc-800 font-mono mb-4">
+                        02
+                    </div>
+                    <h3 class="text-lg font-bold mb-3 text-white">Production Sprint ("Heavy Lift")</h3>
+                    <p class="text-xs leading-relaxed mb-4 text-zinc-400">
+                        We batch-produce content to maximize efficiency. One shoot day can yield a month's worth of
+                        assets,
+                        respecting your team's time.
+                    </p>
+                    <div class="w-full h-px bg-white/5"></div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="glass-panel p-6 rounded-lg relative z-10 group transition-all duration-300 border-l-2 border-l-transparent hover:bg-zinc-900/50 hover:border-l-sky-500">
+                    <div class="text-4xl font-mono font-bold group-hover:text-zinc-700 mb-4 transition-colors text-zinc-800">
+                        03
+                    </div>
+                    <h3 class="text-lg font-bold mb-3 text-white">Post-Production Polish</h3>
+                    <p class="text-xs leading-relaxed mb-4 text-zinc-400">
+                        Our editors cut for retention. We deliver assets in 16:9, 9:16, and 4:5 aspect ratios, optimized
+                        for every
+                        platform you use.
+                    </p>
+                    <div class="w-full h-px bg-white/5"></div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="glass-panel p-6 rounded-lg relative z-10 group transition-all duration-300 border-l-2 border-l-transparent hover:bg-zinc-900/50 hover:border-l-sky-500">
+                    <div class="text-4xl font-mono font-bold group-hover:text-zinc-700 mb-4 transition-colors text-zinc-800">
+                        04
+                    </div>
+                    <h3 class="text-lg font-bold mb-3 text-white">Delivery &amp; Playbook</h3>
+                    <p class="text-xs leading-relaxed mb-4 text-zinc-400">
+                        We don't just drop a Dropbox link. We provide a tailored implementation guide to ensure your
+                        team knows
+                        exactly how to deploy assets.
+                    </p>
+                    <div class="w-full h-px bg-white/5"></div>
+                </div>
+            </div>
+            <div class="mt-12 text-center">
+                <button class="uppercase transition-colors hover:text-sky-500 text-xs font-bold text-white tracking-widest border-sky-600 border-b pb-0.5">See How The System Works for Your Niche</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ABOUT / PHILOSOPHY ================= -->
+    <section class="mb-32 border-y py-24 bg-zinc-900/20 border-white/5 relative z-10">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-5xl md:text-6xl font-bold tracking-tighter mb-8 text-white">We Are The
+                <span class="text-sky-600">Anti-Agency</span>.
+            </h2>
+            <p class="text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-8 text-zinc-400">
+                Traditional agencies engage in 'scope creep', bloated timelines, and billable hours that punish
+                efficiency.
+            </p>
+            <p class="text-base text-zinc-500 leading-relaxed max-w-2xl mx-auto">
+                We operate on value, speed, and transparency. Our retainers are designed to be a plug-and-play solution
+                for
+                marketing directors who need high-quality output without the headache of managing a fragmented creative
+                team.
+            </p>
+        </div>
+    </section>
+
+    <!-- ================= RETAINER PRICING ================= -->
+    <section class="max-w-7xl mr-auto mb-32 ml-auto pr-6 pl-6 relative z-10" id="pricing">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold mb-4 text-white">Predictable Content. Predictable Growth.</h2>
+            <p class="text-zinc-400">Quarterly retainer packages designed for scale.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+            <!-- Card 1: Essential -->
+            <div class="p-8 rounded-xl border transition-colors flex flex-col border-white/10 bg-zinc-900/20 hover:bg-zinc-900/40">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="">
+                        <h3 class="text-xl font-bold text-white">The "Essential" Accelerator</h3>
+                        <p class="text-xs text-zinc-500 mt-1 uppercase tracking-wide">For Emerging Teams</p>
+                    </div>
+                </div>
+
+                <div class="flex items-baseline gap-1 mb-6">
+                    <span class="text-4xl font-bold text-white">$5,500</span>
+                    <span class="text-sm text-zinc-500">/mo</span>
+                </div>
+
+                <div class="w-full h-px mb-6 bg-white/5"></div>
+
+                <div class="space-y-4 mb-8 flex-1">
+                    <div class="flex items-center gap-3 text-sm text-zinc-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check w-4 h-4 text-zinc-500"><path d="M20 6 9 17l-5-5"></path></svg> 1 Hero Video / Month
+                    </div>
+                    <div class="flex items-center gap-3 text-sm text-zinc-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check w-4 h-4 text-zinc-500"><path d="M20 6 9 17l-5-5"></path></svg> 2 Social Cuts (Shorts/Reels)
+                    </div>
+                    <div class="flex items-center gap-3 text-sm text-zinc-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check w-4 h-4 text-zinc-500"><path d="M20 6 9 17l-5-5"></path></svg> 1 Photo Day / Quarter
+                    </div>
+                    <div class="flex items-center gap-3 text-sm text-zinc-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check w-4 h-4 text-zinc-500"><path d="M20 6 9 17l-5-5"></path></svg> Standard Licensing
+                    </div>
+                </div>
+                <a href="#contact" class="transition-colors uppercase hover:bg-zinc-700 block text-xs font-bold text-white tracking-widest text-center bg-zinc-800 w-full border-white/5 border rounded pt-4 pb-4">Start
+                    Accelerator</a>
+            </div>
+
+            <!-- Card 2: Dominance (Most Popular) -->
+            <div class="p-8 rounded-xl border relative flex flex-col shadow-[0_0_60px_rgba(220,38,38,0.1)] border-sky-600 bg-slate-900" style="">
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 text-[10px] font-bold px-3 py-1 rounded-sm uppercase tracking-wider shadow-lg text-white bg-sky-600">
+                    Most Popular</div>
+
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <h3 class="text-xl font-bold text-white">The "Dominance" Retainer</h3>
+                        <p class="text-xs mt-1 uppercase tracking-wide text-sky-400">For Market Leaders</p>
+                    </div>
+                </div>
+
+                <div class="flex items-baseline gap-1 mb-6">
+                    <span class="text-4xl font-bold text-white">$9,500</span>
+                    <span class="text-sm text-zinc-500">/mo</span>
+                </div>
+
+                <div class="w-full h-px mb-6 bg-white/10" style=""></div>
+
+                <div class="space-y-4 mb-8 flex-1">
+                    <div class="flex items-center gap-3 text-sm font-medium text-white">
+                        <div class="p-0.5 rounded-full bg-sky-500/20"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check w-3 h-3 text-sky-500"><path d="M20 6 9 17l-5-5"></path></svg>
+                        </div>
+                        Everything in Essential Tier
+                    </div>
+                    <div class="flex items-center gap-3 text-sm font-medium text-white">
+                        <div class="p-0.5 rounded-full bg-sky-500/20"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check w-3 h-3 text-sky-500"><path d="M20 6 9 17l-5-5"></path></svg>
+                        </div>
+                        2 Hero Videos / Month
+                    </div>
+                    <div class="flex items-center gap-3 text-sm font-medium text-white">
+                        <div class="p-0.5 rounded-full bg-sky-500/20"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check w-3 h-3 text-sky-500"><path d="M20 6 9 17l-5-5"></path></svg>
+                        </div>
+                        4 Social Cuts
+                    </div>
+                    <div class="flex items-center gap-3 text-sm font-medium text-white">
+                        <div class="p-0.5 rounded-full bg-sky-500/20"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check w-3 h-3 text-sky-500"><path d="M20 6 9 17l-5-5"></path></svg>
+                        </div>
+                        Quarterly Performance Review
+                    </div>
+                    <div class="flex items-center gap-3 text-sm font-medium text-white">
+                        <div class="p-0.5 rounded-full bg-sky-500/20"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check w-3 h-3 text-sky-500"><path d="M20 6 9 17l-5-5"></path></svg>
+                        </div>
+                        Full Rights Licensing (Commercial)
+                    </div>
+                </div>
+                <a href="#contact" class="transition-colors uppercase hover:bg-zinc-200 text-xs font-bold text-black tracking-widest text-center bg-white w-full rounded pt-4 pb-4">Scale Now</a>
+            </div>
+
+            <!-- Card 3: Enterprise -->
+             <div class="p-8 rounded-xl border transition-colors flex flex-col border-white/10 bg-zinc-900/20 hover:bg-zinc-900/40">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="">
+                        <h3 class="text-xl font-bold text-white">The "Monopoly" Ecosystem</h3>
+                        <p class="text-xs text-zinc-500 mt-1 uppercase tracking-wide">For Category Kings</p>
+                    </div>
+                </div>
+
+                <div class="flex items-baseline gap-1 mb-6">
+                    <span class="text-4xl font-bold text-white">Custom</span>
+                </div>
+
+                <div class="w-full h-px mb-6 bg-white/5"></div>
+
+                <div class="space-y-4 mb-8 flex-1">
+                    <div class="flex items-center gap-3 text-sm text-zinc-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check w-4 h-4 text-zinc-500"><path d="M20 6 9 17l-5-5"></path></svg> Unlimited Asset Usage
+                    </div>
+                    <div class="flex items-center gap-3 text-sm text-zinc-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check w-4 h-4 text-zinc-500"><path d="M20 6 9 17l-5-5"></path></svg> Dedicated Creative Director
+                    </div>
+                    <div class="flex items-center gap-3 text-sm text-zinc-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check w-4 h-4 text-zinc-500"><path d="M20 6 9 17l-5-5"></path></svg> Multi-Location Shoots
+                    </div>
+                    <div class="flex items-center gap-3 text-sm text-zinc-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check w-4 h-4 text-zinc-500"><path d="M20 6 9 17l-5-5"></path></svg> 48hr Edit Turnaround
+                    </div>
+                    <div class="flex items-center gap-3 text-sm text-zinc-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check w-4 h-4 text-zinc-500"><path d="M20 6 9 17l-5-5"></path></svg> Fractional CMO Support
+                    </div>
+                </div>
+                <a href="#contact" class="transition-colors uppercase hover:bg-zinc-700 block text-xs font-bold text-white tracking-widest text-center bg-zinc-800 w-full border-white/5 border rounded pt-4 pb-4">Book
+                    Strategy Call</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= QUOTE BUILDER SECTION ================= -->
+    <section id="quote-builder" class="max-w-7xl mx-auto px-6 mb-32 relative z-10 scroll-mt-24">
+        <div class="mb-12">
+             <span class="font-mono text-[10px] uppercase tracking-widest border px-2 py-1 rounded text-sky-500 border-sky-900/30 bg-sky-900/10">Custom Solutions</span>
+            <h2 class="text-3xl font-bold mt-4 text-white">Build Your Project Quote</h2>
+            <p class="text-zinc-400 mt-2">Select your needs below for an estimated range.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Form Area -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- Service Type -->
+                <div class="glass-panel p-6 rounded-lg">
+                    <label class="text-xs font-bold uppercase tracking-widest text-zinc-500 mb-4 block">Video Type</label>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <label class="cursor-pointer group">
+                            <input type="radio" name="video_type" class="peer sr-only" value="brand" checked="" onchange="updateQuote()">
+                            <div class="border border-white/10 bg-zinc-900/40 p-4 rounded hover:border-sky-500/50 peer-checked:border-sky-500 peer-checked:bg-sky-900/10 transition-all">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="clapperboard" class="lucide lucide-clapperboard w-4 h-4 text-zinc-400 peer-checked:text-sky-500"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"></path><path d="m6.2 5.3 3.1 3.9"></path><path d="m12.4 3.4 3.1 4"></path><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path></svg>
+                                    <span class="font-bold text-sm text-white">Brand Anthem</span>
+                                </div>
+                                <p class="text-xs text-zinc-500">High-end overview of your company mission.</p>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer group">
+                            <input type="radio" name="video_type" class="peer sr-only" value="social" onchange="updateQuote()">
+                            <div class="border border-white/10 bg-zinc-900/40 p-4 rounded hover:border-sky-500/50 peer-checked:border-sky-500 peer-checked:bg-sky-900/10 transition-all">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="smartphone" class="lucide lucide-smartphone w-4 h-4 text-zinc-400 peer-checked:text-sky-500"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg>
+                                    <span class="font-bold text-sm text-white">Social Shorts Pack</span>
+                                </div>
+                                <p class="text-xs text-zinc-500">Vertical content for TikTok/Reels/Shorts.</p>
+                            </div>
+                        </label>
+                         <label class="cursor-pointer group">
+                            <input type="radio" name="video_type" class="peer sr-only" value="product" onchange="updateQuote()">
+                            <div class="border border-white/10 bg-zinc-900/40 p-4 rounded hover:border-sky-500/50 peer-checked:border-sky-500 peer-checked:bg-sky-900/10 transition-all">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="box" class="lucide lucide-box w-4 h-4 text-zinc-400 peer-checked:text-sky-500"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg>
+                                    <span class="font-bold text-sm text-white">Product Demo</span>
+                                </div>
+                                <p class="text-xs text-zinc-500">Detailed feature walkthroughs.</p>
+                            </div>
+                        </label>
+                         <label class="cursor-pointer group">
+                            <input type="radio" name="video_type" class="peer sr-only" value="event" onchange="updateQuote()">
+                            <div class="border border-white/10 bg-zinc-900/40 p-4 rounded hover:border-sky-500/50 peer-checked:border-sky-500 peer-checked:bg-sky-900/10 transition-all">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="calendar" class="lucide lucide-calendar w-4 h-4 text-zinc-400 peer-checked:text-sky-500"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path></svg>
+                                    <span class="font-bold text-sm text-white">Event Coverage</span>
+                                </div>
+                                <p class="text-xs text-zinc-500">Recaps for conferences and activations.</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Add Ons -->
+                 <div class="glass-panel p-6 rounded-lg">
+                    <label class="text-xs font-bold uppercase tracking-widest text-zinc-500 mb-4 block">Production Add-ons</label>
+                    <div class="space-y-3">
+                        <label class="flex items-center justify-between p-3 rounded border border-white/5 bg-white/5 hover:bg-white/10 cursor-pointer transition-colors">
+                            <div class="flex items-center gap-3">
+                                <input type="checkbox" id="addon-drone" class="w-4 h-4 rounded border-zinc-700 bg-zinc-800 text-sky-500 focus:ring-sky-500/50" onchange="updateQuote()">
+                                <span class="text-sm font-medium">FPV Drone Tour</span>
+                            </div>
+                            <span class="text-xs font-mono text-zinc-400">+$1,500</span>
+                        </label>
+                        <label class="flex items-center justify-between p-3 rounded border border-white/5 bg-white/5 hover:bg-white/10 cursor-pointer transition-colors">
+                            <div class="flex items-center gap-3">
+                                <input type="checkbox" id="addon-photo" class="w-4 h-4 rounded border-zinc-700 bg-zinc-800 text-sky-500 focus:ring-sky-500/50" onchange="updateQuote()">
+                                <span class="text-sm font-medium">Photography Package (50 edits)</span>
+                            </div>
+                            <span class="text-xs font-mono text-zinc-400">+$2,200</span>
+                        </label>
+                        <label class="flex items-center justify-between p-3 rounded border border-white/5 bg-white/5 hover:bg-white/10 cursor-pointer transition-colors">
+                            <div class="flex items-center gap-3">
+                                <input type="checkbox" id="addon-actor" class="w-4 h-4 rounded border-zinc-700 bg-zinc-800 text-sky-500 focus:ring-sky-500/50" onchange="updateQuote()">
+                                <span class="text-sm font-medium">Professional Voiceover/Actor</span>
+                            </div>
+                            <span class="text-xs font-mono text-zinc-400">+$800</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Card -->
+            <div class="lg:col-span-1">
+                <div class="sticky top-24 glass-panel p-8 rounded-xl border-t-4 border-t-sky-600">
+                    <h3 class="text-lg font-bold mb-6 text-white">Estimated Investment</h3>
+                    
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm text-zinc-400">Base Production</span>
+                        <span class="text-sm font-mono text-white" id="quote-base">$4,500</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="text-sm text-zinc-400">Add-ons</span>
+                        <span class="text-sm font-mono text-white" id="quote-addons">$0</span>
+                    </div>
+
+                    <div class="w-full h-px bg-white/10 mb-6"></div>
+
+                    <div class="flex justify-between items-end mb-8">
+                        <span class="text-sm font-bold uppercase tracking-wider text-sky-500">Total</span>
+                        <span class="text-3xl font-bold font-mono text-white" id="quote-total">$4,500</span>
+                    </div>
+
+                    <button onclick="openCalendarModal('quote_review')" class="w-full py-4 bg-white text-black font-bold uppercase tracking-widest text-xs rounded hover:bg-zinc-200 transition-colors mb-4">
+                        Schedule Quote Review
+                    </button>
+                    <p class="text-[10px] text-center text-zinc-500 leading-tight">
+                        *Estimates vary based on location and specific requirements. Final quote provided after discovery call.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+     <!-- ================= FAQ SECTION ================= -->
+    <section id="faq" class="max-w-3xl mx-auto px-6 mb-32 relative z-10">
+        <h2 class="text-2xl font-bold mb-10 text-center text-white">Common Questions</h2>
+        <div class="space-y-4">
+            <!-- Q1 -->
+            <div class="border rounded-lg overflow-hidden border-white/5 bg-zinc-900/20">
+                <div class="p-5 flex justify-between items-center cursor-pointer transition-colors hover:bg-zinc-900/40">
+                    <span class="text-sm font-semibold text-white">Do I have to sign a 12-month contract?</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" class="lucide lucide-plus w-4 h-4 text-zinc-500"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+                </div>
+                <div class="px-5 pb-5 text-sm text-zinc-400">
+                    No. We operate on quarterly sprints (3 months). This keeps us accountable to results and gives you
+                    flexibility.
+                </div>
+            </div>
+            <!-- Q2 -->
+            <div class="border rounded-lg overflow-hidden border-white/5 bg-zinc-900/20">
+                <div class="p-5 flex justify-between items-center cursor-pointer transition-colors hover:bg-zinc-900/40">
+                    <span class="text-sm font-semibold text-white">What if we don't have a marketing team?</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" class="lucide lucide-plus w-4 h-4 text-zinc-500"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+                </div>
+                <div class="px-5 pb-5 text-sm text-zinc-400">
+                    We act as your fractional content arm. We handle strategy, production, and editing. You just need to
+                    approve
+                    the assets.
+                </div>
+            </div>
+            <!-- Q3 -->
+            <div class="border rounded-lg overflow-hidden border-white/5 bg-zinc-900/20">
+                <div class="p-5 flex justify-between items-center cursor-pointer transition-colors hover:bg-zinc-900/40">
+                    <span class="text-sm font-semibold text-white">How quickly can we start?</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" class="lucide lucide-plus w-4 h-4 text-zinc-500"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+                </div>
+                <div class="px-5 pb-5 text-sm text-zinc-400">
+                    Our onboarding process takes 48 hours. Once strategy is approved, we can schedule your first shoot
+                    day within
+                    10 days.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CONTACT FORM ================= -->
+    <section id="contact" class="max-w-4xl mx-auto px-6 mb-24 relative z-10">
+        <div class="md:p-12 overflow-hidden default border-white/10 border rounded-2xl pt-8 pr-8 pb-8 pl-8 relative">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent to-transparent opacity-80 via-sky-600"></div>
+
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold mb-4 text-white">Ready to Scale Your Content Output?</h2>
+                <p class="max-w-lg mx-auto text-zinc-400">We are currently accepting 3 new retainer clients for Q1. Secure your spot.</p>
+            </div>
+
+            <form class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+                <div class="flex flex-col gap-2">
+                    <label class="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">First Name</label>
+                    <input type="text" class="bg-transparent border px-4 py-3 rounded text-sm focus:outline-none transition-colors font-sans border-zinc-800 text-white focus:border-sky-500/50 placeholder-zinc-700">
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label class="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Last Name</label>
+                    <input type="text" class="bg-transparent border px-4 py-3 rounded text-sm focus:outline-none transition-colors font-sans border-zinc-800 text-white focus:border-sky-500/50 placeholder-zinc-700">
+                </div>
+                 <div class="flex flex-col gap-2 md:col-span-2">
+                    <label class="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Email</label>
+                    <input type="email" class="bg-transparent border px-4 py-3 rounded text-sm focus:outline-none transition-colors font-sans border-zinc-800 text-white focus:border-sky-500/50 placeholder-zinc-700">
+                </div>
+                 <div class="flex flex-col gap-2 md:col-span-2">
+                    <label class="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Project Details</label>
+                    <textarea rows="3" class="bg-transparent border px-4 py-3 rounded text-sm focus:outline-none transition-colors font-sans border-zinc-800 text-white focus:border-sky-500/50 placeholder-zinc-700"></textarea>
+                </div>
+                
+                <!-- Updated "Schedule Call" Trigger -->
+                <div class="flex flex-col gap-2 md:col-span-2">
+                    <label class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Schedule a discovery call</label>
+                    <button type="button" onclick="openCalendarModal('contact_form')" class="w-full text-left bg-zinc-900/50 border px-4 py-4 rounded text-sm focus:outline-none transition-all font-sans border-zinc-800 text-zinc-300 hover:border-sky-500/50 hover:bg-zinc-900 flex items-center justify-between group">
+                        <span class="group-hover:text-white transition-colors flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                            Check Live Availability &amp; Sync
+                        </span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="calendar-days" class="lucide lucide-calendar-days w-5 h-5 text-zinc-500 group-hover:text-sky-500 transition-colors"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path><path d="M16 18h.01"></path></svg>
+                    </button>
+                </div>
+
+                <div class="md:col-span-2 mt-4">
+                    <button class="w-full bg-white text-black font-bold uppercase tracking-widest text-xs py-4 rounded hover:bg-zinc-200 transition-colors">Submit Request</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- ================= LIVE CALENDAR MODAL ================= -->
+    <div id="calendar-modal" class="fixed inset-0 z-[100] hidden opacity-0 transition-opacity duration-300">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeCalendarModal()"></div>
+        
+        <!-- Modal Content -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl p-4">
+            <div class="bg-[#111827] border border-white/10 rounded-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row h-[600px] relative">
+                
+                <!-- Close Button -->
+                <button onclick="closeCalendarModal()" class="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-zinc-800/50 flex items-center justify-center hover:bg-red-500/20 hover:text-red-500 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" class="lucide lucide-x w-4 h-4"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+                </button>
+
+                <!-- Left Side: Info -->
+                <div class="w-full md:w-1/3 bg-zinc-900/50 p-8 border-b md:border-b-0 md:border-r border-white/5 flex flex-col">
+                    <div class="mb-6">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-sky-500 to-blue-700 mb-4 flex items-center justify-center text-white font-bold text-xl italic">SV</div>
+                        <h3 class="text-zinc-400 text-sm font-medium uppercase tracking-wider mb-1">Supreme Visuals</h3>
+                        <h2 class="text-2xl font-bold text-white mb-4">Discovery Call</h2>
+                        <div class="flex items-center gap-2 text-zinc-400 text-sm mb-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="clock" class="lucide lucide-clock w-4 h-4"><path d="M12 6v6l4 2"></path><circle cx="12" cy="12" r="10"></circle></svg>
+                            <span>30 Minutes</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-zinc-400 text-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="video" class="lucide lucide-video w-4 h-4"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg>
+                            <span>Google Meet</span>
+                        </div>
+                    </div>
+                    <p class="text-zinc-500 text-sm leading-relaxed mt-auto">
+                        We'll discuss your content goals, current bottlenecks, and determine if our retainer model is a fit for your Q1 objectives.
+                    </p>
+                </div>
+
+                <!-- Right Side: Calendar & Time -->
+                <!-- NOTE: In a production environment, replace the inner HTML of this div with your Calendly or Cal.com embed code to sync with Google Calendar -->
+                <div class="w-full md:w-2/3 p-6 md:p-8 bg-[#0f172a] relative flex flex-col">
+                    <h3 class="text-lg font-bold mb-6 flex items-center justify-between">
+                        <span>Select Date &amp; Time</span>
+                        <div class="flex gap-2">
+                            <button class="p-1 hover:bg-zinc-800 rounded"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-left" class="lucide lucide-chevron-left w-5 h-5 text-zinc-400"><path d="m15 18-6-6 6-6"></path></svg></button>
+                            <span class="text-sm font-mono pt-1">October 2023</span>
+                            <button class="p-1 hover:bg-zinc-800 rounded"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" class="lucide lucide-chevron-right w-5 h-5 text-zinc-400"><path d="m9 18 6-6-6-6"></path></svg></button>
+                        </div>
+                    </h3>
+                    
+                    <div class="flex flex-col md:flex-row gap-6 h-full">
+                        <!-- Date Grid (Visual Mockup for Demo) -->
+                        <div class="flex-1">
+                            <div class="grid grid-cols-7 gap-1 mb-2 text-center">
+                                <span class="text-[10px] text-zinc-500 uppercase">Mon</span>
+                                <span class="text-[10px] text-zinc-500 uppercase">Tue</span>
+                                <span class="text-[10px] text-zinc-500 uppercase">Wed</span>
+                                <span class="text-[10px] text-zinc-500 uppercase">Thu</span>
+                                <span class="text-[10px] text-zinc-500 uppercase">Fri</span>
+                                <span class="text-[10px] text-zinc-500 uppercase">Sat</span>
+                                <span class="text-[10px] text-zinc-500 uppercase">Sun</span>
+                            </div>
+                            <div class="grid grid-cols-7 gap-2" id="calendar-days">
+                                <!-- JS will populate this -->
+                            </div>
+                        </div>
+
+                        <!-- Time Slots (Hidden until date selected) -->
+                        <div class="w-full md:w-40 border-l border-white/5 pl-6 hidden flex-col gap-2 overflow-y-auto max-h-[350px] no-scrollbar" id="time-slots">
+                            <h4 class="text-xs uppercase text-zinc-500 font-bold mb-2">Available Times</h4>
+                            <!-- Time buttons generated by JS -->
+                        </div>
+                    </div>
+                    
+                    <!-- Integration Note (Visible in Code Only usually, but here for context) -->
+                    <div class="absolute bottom-4 right-6 text-[10px] text-zinc-600 font-mono">
+                        <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> Synced with Google Calendar</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ElevenLabs Chatbot Embed -->
+    <elevenlabs-convai agent-id="agent_5801kc6ah905fjdatefs43dzxkmm"></elevenlabs-convai>
+    <script src="https://unpkg.com/@elevenlabs/convai-widget-embed@beta" async="" type="text/javascript"></script>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Quote Builder Logic
+        function updateQuote() {
+            let base = 0;
+            const type = document.querySelector('input[name="video_type"]:checked').value;
+            
+            // Base prices
+            if(type === 'brand') base = 4500;
+            if(type === 'social') base = 3200;
+            if(type === 'product') base = 3800;
+            if(type === 'event') base = 2500;
+
+            let addons = 0;
+            if(document.getElementById('addon-drone').checked) addons += 1500;
+            if(document.getElementById('addon-photo').checked) addons += 2200;
+            if(document.getElementById('addon-actor').checked) addons += 800;
+
+            const total = base + addons;
+
+            // Animate Numbers
+            document.getElementById('quote-base').innerText = '$' + base.toLocaleString();
+            document.getElementById('quote-addons').innerText = '$' + addons.toLocaleString();
+            document.getElementById('quote-total').innerText = '$' + total.toLocaleString();
+        }
+
+        // Calendar Logic
+        const modal = document.getElementById('calendar-modal');
+        const timeSlotsContainer = document.getElementById('time-slots');
+        const daysContainer = document.getElementById('calendar-days');
+
+        function openCalendarModal(source) {
+            modal.classList.remove('hidden');
+            // Small timeout to allow display:block to apply before opacity transition
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+            }, 10);
+            renderCalendar();
+            console.log("Source:", source);
+        }
+
+        function closeCalendarModal() {
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function renderCalendar() {
+            daysContainer.innerHTML = '';
+            // Generate dummy days for the visual
+            for (let i = 1; i <= 31; i++) {
+                const btn = document.createElement('button');
+                btn.className = `calendar-day-btn w-full aspect-square rounded-full flex items-center justify-center text-sm font-medium text-zinc-400 hover:text-white transition-all border border-transparent ${i === 24 ? 'selected bg-sky-600 text-white' : ''}`;
+                btn.innerText = i;
+                
+                // Randomly disable weekends/past dates for realism
+                if (i < 23 || (i % 7 === 0) || (i % 7 === 6)) {
+                    btn.classList.add('opacity-20', 'cursor-not-allowed');
+                } else {
+                    btn.onclick = () => selectDate(btn, i);
+                }
+                
+                daysContainer.appendChild(btn);
+            }
+        }
+
+        function selectDate(btn, day) {
+            // Remove previous selection
+            document.querySelectorAll('.calendar-day-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            
+            // Show times
+            timeSlotsContainer.classList.remove('hidden');
+            timeSlotsContainer.classList.add('flex');
+            timeSlotsContainer.classList.add('animate-fade-in');
+            
+            // Generate times
+            const times = ['09:00 AM', '09:30 AM', '11:00 AM', '01:00 PM', '02:30 PM', '04:00 PM'];
+            timeSlotsContainer.innerHTML = '<h4 class="text-xs uppercase text-zinc-500 font-bold mb-2">Wednesday ' + day + '</h4>';
+            
+            times.forEach(time => {
+                const tBtn = document.createElement('button');
+                tBtn.className = 'time-slot-btn w-full py-2 px-3 border border-white/10 rounded text-sm text-zinc-300 hover:bg-zinc-800 transition-all mb-1 text-center';
+                tBtn.innerText = time;
+                tBtn.onclick = () => {
+                   alert(`Booking demo: ${time} on Oct ${day}. In production, this would confirm via Google Calendar API.`);
+                   closeCalendarModal();
+                };
+                timeSlotsContainer.appendChild(tBtn);
+            });
+        }
+
+        // Carousel Scroll
+        function scrollCarousel(direction) {
+            const container = document.getElementById('case-carousel');
+            const scrollAmount = 400;
+            container.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+        }
+        
+        // Initialize quote
+        updateQuote();
+
+    </script>
+
+</body></html>
